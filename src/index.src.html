@@ -1,0 +1,531 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/*FONTS*/
+.sp{container-type:inline-size;display:flex;flex-direction:column;gap:20px;font-family:var(--font-anthropic-sans);color:var(--color-fg);line-height:1.5;--sp-ink:#1b1a3a;--sp-c0:#2f3bd6;--sp-c1:#ffc93c;--sp-c2:#ff5c8a;--sp-c3:#19b98a}
+.sp button,.sp input{font-family:inherit}
+.sp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px}
+.sp-headtext{flex:1 1 320px;min-width:0}
+.sp-brand{display:flex;align-items:center;gap:10px;font-family:var(--font-anthropic-serif);font-weight:800;font-size:30px;letter-spacing:-0.04em;line-height:1.1;margin:0}
+.sp-brand em{font-style:normal;color:var(--sp-c0)}
+.sp-logo{flex:none;width:34px;height:34px;border-radius:11px;background:var(--sp-c0);border:2px solid var(--color-fg);display:inline-grid;place-items:center}
+.sp-lede{font-size:15px;color:var(--color-fg-muted);max-width:68ch;margin:8px 0 0}
+.sp-lede b{color:var(--color-fg);font-weight:700}
+.sp-stats{display:flex;flex-wrap:wrap;gap:12px}
+.sp-stat{display:flex;flex-direction:column;justify-content:center;background:var(--color-panel);border:2px solid var(--color-fg);border-radius:999px;padding:4px 18px;min-width:64px;box-shadow:3px 3px 0 var(--sp-sh,var(--sp-c0));line-height:1.2}
+.sp-stat:nth-child(3n+2){--sp-sh:var(--sp-c2)}
+.sp-stat:nth-child(3n+3){--sp-sh:var(--sp-c3)}
+.sp-stat b{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;min-height:1.2em}
+.sp-stat small{font-size:12px;color:var(--color-fg-muted)}
+.sp-tabs{display:flex;flex-wrap:wrap;gap:2px 4px;border-bottom:2px solid var(--color-fg)}
+.sp-tab{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;color:var(--color-fg-muted);font-size:15px;font-weight:700;padding:8px 16px;cursor:pointer;border-radius:10px 10px 0 0}
+.sp-tab:hover,.sp-tab:focus-visible{color:var(--color-fg);background:var(--color-panel)}
+.sp-tab[aria-selected=true]{color:var(--color-fg);border-bottom-color:var(--sp-c1)}
+.sp-tab-end{margin-inline-start:auto}
+.sp-panel{display:flex;flex-direction:column;gap:14px;min-width:0}
+.sp-panel[hidden]{display:none}
+.sp-note{font-size:14px;color:var(--color-fg-muted);margin:0;max-width:80ch}
+.sp-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp-search{flex:1 1 200px;min-width:0;max-width:340px;box-sizing:border-box;font-size:15px;padding:8px 14px;border:2px solid var(--color-fg);border-radius:12px;background-color:var(--color-panel);color:inherit;box-shadow:3px 3px 0 var(--sp-c0);outline:none}
+.sp-search:focus{box-shadow:3px 3px 0 var(--sp-c2)}
+.sp .dash-select{max-width:100%;border:2px solid var(--color-fg);border-radius:12px;font-weight:500;background-color:var(--color-panel);color:var(--color-fg)}
+.sp-pager{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.sp-pagepos{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5ch;text-align:center}
+.sp-count{font-size:14px;color:var(--color-fg-muted);white-space:nowrap}
+.sp-count b{color:var(--color-fg);font-weight:700}
+.sp-lang{align-self:center}
+.sp-btn{font-weight:700;font-size:14px;color:#fff;background-color:var(--sp-c0);border:0;border-radius:14px;padding:9px 18px;cursor:pointer;box-shadow:0 4px 0 var(--color-fg)}
+.sp-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--color-fg)}
+.sp-btn-ghost{color:inherit;background-color:var(--color-panel);border:2px solid var(--color-fg);border-radius:12px;padding:5px 12px;box-shadow:3px 3px 0 var(--color-fg)}
+.sp-btn-ghost:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--color-fg)}
+.sp-btn-ghost:disabled{opacity:.4;cursor:default}
+.sp-scroll{overflow-x:auto;background:var(--color-panel);border:2px solid var(--color-fg);border-radius:14px;box-shadow:5px 5px 0 var(--color-fg)}
+.sp-table{width:100%;border-collapse:collapse;font-size:14px}
+.sp-wide{min-width:1420px}
+.sp-lists{min-width:300px}
+.sp-table th{background:var(--color-bg);font-size:13px;font-weight:700;text-align:start;padding:10px 12px;border-bottom:2px solid var(--color-fg);white-space:nowrap}
+.sp-table td{padding:10px 12px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.sp-table tbody tr:last-child td{border-bottom:0}
+.sp-table th.sp-num,.sp-num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-sort{background:none;border:0;padding:0;color:inherit;font-size:inherit;font-weight:inherit;cursor:pointer}
+.sp-sort:hover{text-decoration:underline}
+.sp-sort::after{content:' ↕';opacity:.3}
+th[aria-sort=ascending] .sp-sort::after{content:' ↑';opacity:1;color:var(--sp-c0)}
+th[aria-sort=descending] .sp-sort::after{content:' ↓';opacity:1;color:var(--sp-c0)}
+.sp-idx{color:var(--color-fg-muted);text-align:end;font-variant-numeric:tabular-nums}
+.sp-row{cursor:pointer}
+.sp-row:hover,.sp-row:focus-visible,.sp-row[aria-expanded=true]{background:var(--color-bg)}
+.sp-badge{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;border:2px solid var(--color-fg);background:var(--sp-c1);color:var(--sp-ink);font-weight:800;font-size:12px}
+.sp-skillcell{min-width:170px;max-width:260px}
+.sp-owner{color:var(--color-fg-muted);font-size:12px;overflow-wrap:anywhere}
+.sp-name{font-weight:700;font-size:15px;overflow-wrap:anywhere;color:inherit}
+a.sp-name{color:var(--sp-c0);text-decoration:none}
+a.sp-name:hover{text-decoration:underline}
+.sp-big{font-weight:700;font-size:15px}
+.sp-sub{display:block;font-size:12px;color:var(--color-fg-muted);font-weight:400}
+.sp-linkbtn{background:none;border:0;padding:0;font-size:15px;font-weight:700;color:var(--sp-c0);cursor:pointer;text-align:start;overflow-wrap:anywhere}
+.sp-linkbtn:hover{text-decoration:underline}
+.sp-desc{min-width:240px;max-width:380px}
+.sp-desc div{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.sp-chip{display:inline-block;font-size:12px;font-weight:700;border:2px solid var(--color-fg);border-radius:8px;padding:1px 8px;margin:0 0 4px;margin-inline-end:4px;white-space:nowrap;background:var(--color-panel);color:var(--color-fg)}
+.sp-k0{background:var(--sp-c1);color:var(--sp-ink)}
+.sp-k1{background:var(--sp-c2);color:var(--sp-ink)}
+.sp-k2{background:var(--sp-c3);color:var(--sp-ink)}
+.sp-k3{background:var(--sp-c0);color:#fff}
+.sp-k4{background:#c9b8ff;color:var(--sp-ink)}
+.sp-k5{background:#9fe3ff;color:var(--sp-ink)}
+.sp-up{color:var(--color-ok)}
+.sp-down{color:var(--color-bad)}
+.sp-detail td{background:var(--color-bg);font-size:13px}
+.sp-detail-in{max-width:min(760px,calc(100cqw - 60px));position:sticky;inset-inline-start:12px}
+.sp-detail p{margin:0 0 10px;font-size:15px}
+.sp-facts{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.sp-code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--color-panel);border:2px solid var(--color-fg);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere;user-select:all;margin:0 0 12px}
+.sp-links{margin-top:14px}
+.sp-links a{margin-inline-end:14px;color:var(--sp-c0);font-weight:700}
+.sp-card{background:var(--color-panel);border:2px solid var(--color-fg);border-radius:14px;padding:20px;box-shadow:5px 5px 0 var(--color-fg);min-width:0}
+.sp-h2{font-size:20px;font-weight:800;letter-spacing:-0.02em;line-height:1.7;margin:0 0 10px;text-decoration:underline wavy var(--sp-c1) 3px;text-underline-offset:8px}
+.sp-bars{position:relative;display:grid;gap:2px;min-height:400px;align-content:start;margin-top:14px}
+.sp-bar{display:grid;grid-template-columns:minmax(96px,170px) 1fr 4ch;gap:10px;align-items:center;background:none;border:0;padding:5px 4px;font-size:14px;color:inherit;text-align:start;cursor:pointer;border-radius:8px}
+.sp-bar:hover,.sp-bar:focus-visible{background:var(--color-bg)}
+.sp-bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.sp-bar-track{display:block;height:18px}
+.sp-bar-fill{display:block;box-sizing:border-box;height:100%;border:2px solid var(--color-fg);border-radius:6px;min-width:8px}
+.sp-bar-val{text-align:end;font-variant-numeric:tabular-nums;font-weight:700}
+.sp-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:2px solid var(--color-fg);box-shadow:3px 3px 0 var(--color-fg);border-radius:10px;padding:6px 10px;font-size:13px;z-index:2;max-width:240px}
+.sp-rtl{direction:rtl}
+.sp-rtl .sp-code{direction:ltr;text-align:left}
+.sp-rtl .sp-num,.sp-rtl .sp-idx{direction:ltr;text-align:left}
+.sp-rtl .sp-pagepos,.sp-rtl .sp-facts b,.sp-rtl .sp-bar-val,.sp-rtl .sp-stat b{direction:ltr;unicode-bidi:isolate}
+.sp-rtl .sp-bar-val{text-align:left}
+.sp-rtl .sp-stat b{text-align:right}
+.sp-rtl th.sp-num .sp-sort{direction:rtl;unicode-bidi:isolate}
+.sp-name,.sp-owner,.sp-desc div,.sp-detail p,.sp-linkbtn{unicode-bidi:plaintext}
+.sp-lede b,.sp-chip{unicode-bidi:isolate}
+.sp-prose p{margin:0 0 10px;max-width:80ch;font-size:15px}
+@container (max-width:680px){.sp-brand{font-size:25px}.sp-tab{padding:8px 10px}.sp-tab-end{margin-inline-start:0}.sp-pager{margin-inline-start:0}.sp-search{max-width:none;flex-basis:100%}.sp-card{padding:14px}}
+@media print{.sp-tabs,.sp-filters{display:none}.sp-panel{break-before:page}.sp-scroll{overflow:visible;box-shadow:none}.sp-wide{min-width:0}}
+</style>
+<div class="sp">
+<header class="sp-head" id="intro">
+<div class="sp-headtext">
+<h1 class="sp-brand"><span class="sp-logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 18 18"><path d="M1.5 15 6.5 5l3 5 2-3 5 8z" fill="#ffc93c" stroke="#1b1a3a" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span>skills<em>.peaks</em></span></h1>
+<p class="sp-lede"><span data-draw="t" data-k="tagline">—</span> <span data-draw="lede" data-source="summary">—</span></p>
+</div>
+<div class="sp-stats">
+<span class="sp-stat" id="stat-skills"><b class="dash-skeleton" data-draw="total" data-source="summary" data-field="total" data-row="0">—</b><small data-draw="t" data-k="s_skills">—</small></span>
+<span class="sp-stat" id="stat-repos"><b class="dash-skeleton" data-draw="n-repos" data-source="counts" data-field="repos" data-row="0">—</b><small data-draw="t" data-k="s_repos">—</small></span>
+<span class="sp-stat" id="stat-vendors"><b class="dash-skeleton" data-draw="n-vendors" data-source="counts" data-field="vendors" data-row="0">—</b><small data-draw="t" data-k="s_vendors">—</small></span>
+<select class="dash-select sp-lang" aria-label="Language"><option value="en" lang="en">English</option><option value="zh" lang="zh">简体中文</option><option value="es" lang="es">Español</option><option value="pt" lang="pt">Português</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="ru" lang="ru">Русский</option><option value="hi" lang="hi">हिन्दी</option><option value="id" lang="id">Bahasa Indonesia</option><option value="vi" lang="vi">Tiếng Việt</option><option value="ar" lang="ar">العربية</option></select>
+</div>
+</header>
+<nav class="sp-tabs" role="tablist" aria-label="Sections" data-al="tabs">
+<button type="button" class="sp-tab" role="tab" data-tab="skills" aria-selected="true" data-draw="t" data-k="t_skills">—</button>
+<button type="button" class="sp-tab" role="tab" data-tab="repos" aria-selected="false" data-draw="t" data-k="t_repos">—</button>
+<button type="button" class="sp-tab" role="tab" data-tab="vendors" aria-selected="false" data-draw="t" data-k="t_vendors">—</button>
+<button type="button" class="sp-tab" role="tab" data-tab="categories" aria-selected="false" data-draw="t" data-k="t_cats">—</button>
+<button type="button" class="sp-tab sp-tab-end" role="tab" data-tab="notes" aria-selected="false" data-draw="t" data-k="t_notes">—</button>
+</nav>
+<section class="sp-panel" id="skills">
+<div class="sp-filters">
+<input class="sp-search" type="search" data-f="q" data-draw="ph" data-k="search" aria-label="Search skills" data-al="search">
+<select class="dash-select" data-draw="list-select" aria-label="Rankings" data-al="h_lists"></select>
+<select class="dash-select" data-draw="cat-select" data-source="bycat" aria-label="Category" data-al="h_cat"></select>
+<select class="dash-select" data-draw="plat-select" aria-label="Platform" data-al="h_plat"></select>
+<button type="button" class="sp-btn sp-btn-ghost sp-reset" data-draw="t" data-k="clear">—</button>
+<span class="sp-count"><b data-draw="matched">—</b> <span data-draw="t" data-k="nSkills">—</span></span>
+<div class="sp-pager">
+<button type="button" class="sp-btn sp-btn-ghost sp-prev" aria-label="Previous page" data-al="prev">«</button>
+<span class="sp-pagepos" data-draw="pagepos">—</span>
+<button type="button" class="sp-btn sp-btn-ghost sp-next" aria-label="Next page" data-al="next">»</button>
+<select class="dash-select" data-f="size" aria-label="Rows per page" data-al="perPage"><option value="25">25</option><option value="50">50</option><option value="100">100</option><option value="200">200</option></select>
+</div>
+</div>
+<div class="sp-scroll">
+<table class="sp-table sp-wide" data-source="catalog" data-row-key="skill_key">
+<thead><tr><th class="sp-idx">#</th><th data-field="skill"><button type="button" class="sp-sort" data-sort="skills:skill" data-draw="t" data-k="h_skill">—</button></th><th class="sp-num" data-field="rank_best"><button type="button" class="sp-sort" data-sort="skills:rank_best" data-draw="t" data-k="h_best">—</button></th><th class="sp-num" data-field="wis"><button type="button" class="sp-sort" data-sort="skills:wis" data-draw="t" data-k="h_score">—</button></th><th class="sp-num" data-field="installs"><button type="button" class="sp-sort" data-sort="skills:installs" data-draw="t" data-k="h_inst">—</button></th><th class="sp-num" data-field="growth_pct"><button type="button" class="sp-sort" data-sort="skills:growth_pct" data-draw="t" data-k="h_7d">—</button></th><th data-field="description"><span data-draw="t" data-k="h_desc">—</span></th><th data-field="category"><button type="button" class="sp-sort" data-sort="skills:category" data-draw="t" data-k="h_cat">—</button></th><th data-field="platform"><button type="button" class="sp-sort" data-sort="skills:platform" data-draw="t" data-k="h_plat">—</button></th><th data-field="lists"><span data-draw="t" data-k="h_lists">—</span></th></tr></thead>
+<tbody data-draw="rows"></tbody>
+</table>
+</div>
+<p class="sp-note" data-draw="t" data-k="n_skills">—</p>
+</section>
+<section class="sp-panel" id="repos" hidden>
+<div class="sp-scroll">
+<table class="sp-table" data-source="repos" data-row-key="repo">
+<thead><tr><th class="sp-num" data-field="rank"><button type="button" class="sp-sort" data-sort="repos:rank">#</button></th><th data-field="repo"><button type="button" class="sp-sort" data-sort="repos:repo" data-draw="t" data-k="h_repo">—</button></th><th class="sp-num" data-field="stars"><button type="button" class="sp-sort" data-sort="repos:stars" data-draw="t" data-k="h_stars">—</button></th><th class="sp-num" data-field="stars_1d"><button type="button" class="sp-sort" data-sort="repos:stars_1d" data-draw="t" data-k="h_1d">—</button></th><th class="sp-num" data-field="skills_tracked"><button type="button" class="sp-sort" data-sort="repos:skills_tracked" data-draw="t" data-k="h_nskills">—</button></th><th data-field="topics"><span data-draw="t" data-k="h_topics">—</span></th><th class="sp-num" data-field="pushed_at"><button type="button" class="sp-sort" data-sort="repos:pushed_at" data-draw="t" data-k="h_push">—</button></th></tr></thead>
+<tbody data-draw="repo-rows"></tbody>
+</table>
+</div>
+<p class="sp-note" data-draw="t" data-k="n_repos">—</p>
+</section>
+<section class="sp-panel" id="vendors" hidden>
+<div class="sp-scroll">
+<table class="sp-table" data-source="vendors" data-row-key="rank">
+<thead><tr><th class="sp-num" data-field="rank"><button type="button" class="sp-sort" data-sort="vendors:rank">#</button></th><th data-field="vendor"><button type="button" class="sp-sort" data-sort="vendors:vendor" data-draw="t" data-k="h_vendor">—</button></th><th data-field="platform"><button type="button" class="sp-sort" data-sort="vendors:platform" data-draw="t" data-k="h_plat">—</button></th><th class="sp-num" data-field="skills_count"><button type="button" class="sp-sort" data-sort="vendors:skills_count" data-draw="t" data-k="h_nskills">—</button></th><th class="sp-num" data-field="total_installs_or_downloads"><button type="button" class="sp-sort" data-sort="vendors:total_installs_or_downloads" data-draw="t" data-k="h_total">—</button></th></tr></thead>
+<tbody data-draw="vendor-rows"></tbody>
+</table>
+</div>
+<p class="sp-note" data-draw="t" data-k="n_vendors">—</p>
+</section>
+<section class="sp-panel" id="categories" hidden>
+<div class="sp-card" id="chart-category" data-embeddable>
+<h2 class="sp-h2" data-draw="t" data-k="c_title">—</h2>
+<p class="sp-note" data-draw="t" data-k="c_note">—</p>
+<div class="sp-bars dash-skeleton" data-draw="cat-chart" data-source="bycat" role="group" aria-label="Skills by category" data-al="c_title"></div>
+</div>
+</section>
+<section class="sp-panel" id="notes" hidden>
+<div class="sp-card sp-prose">
+<h2 class="sp-h2" data-draw="t" data-k="r_title">—</h2>
+<p data-draw="t" data-k="r_p1">—</p>
+<p data-draw="t" data-k="r_p2">—</p>
+<p data-draw="t" data-k="r_p3">—</p>
+<p data-draw="t" data-k="r_p4">—</p>
+</div>
+</section>
+</div>
+<script src="i18n.js"></script>
+<script>
+const CATS=['ai-agent','dev-programming','it-ops-security','data-analysis','knowledge-management','office-efficiency','content-creation','design-media','business-ops','professional','education','life-service','other','uncategorized'];
+const PLAT={'skills.sh':'skills.sh','clawhub':'ClawHub','skillhub-cn':'SkillHub CN'};
+const BLANK={q:'',cat:'',platform:'',list:'',page:1,open:''};
+const S=Object.assign({size:'50'},BLANK);
+const SORT={skills:{key:'rank_best',dir:1},repos:{key:'rank',dir:1},vendors:{key:'rank',dir:1}};
+const ASC=['rank_best','rank','skill','repo','vendor','category','platform'];
+const NUM=['rank','stars','stars_1d','skills_tracked','skills_count','total_installs_or_downloads'];
+const TABS={skills:['rows','matched','pagepos','cat-select','list-select','plat-select'],repos:['repo-rows'],vendors:['vendor-rows'],categories:['cat-chart'],notes:[]};
+const $$=(s)=>document.querySelectorAll(s);
+const full=d3.format(',');
+const short=(n)=>n==null||isNaN(n)?'—':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1)+'K':String(n);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
+const safe=(u)=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('http://'));
+const enc=(s)=>String(s).replace(/[%&=]/g,(c)=>encodeURIComponent(c));
+const I=window.SP_I18N||{};
+const LANGS=window.SP_LANGS||['en'];
+const pickLang=()=>{
+  let v='';
+  try{v=localStorage.getItem('sp-lang')||'';}catch(err){v='';}
+  if(LANGS.includes(v))return v;
+  const pref=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']).map((x)=>String(x).toLowerCase().split('-')[0]);
+  return pref.find((x)=>LANGS.includes(x))||'en';
+};
+S.lang=pickLang();
+const L=()=>I[S.lang]||I.en||{cat:{},list:{}};
+const T=(k,vars)=>{
+  let s=L()[k];
+  if(s==null)s=(I.en||{})[k];
+  if(s==null)s=k;
+  if(vars)Object.keys(vars).forEach((x)=>{s=s.split('{'+x+'}').join(vars[x]);});
+  return s;
+};
+const catName=(c)=>(L().cat||{})[c]||c;
+const listName=(l)=>(L().list||{})[l]||l;
+const okRows=(d)=>d.status==='ok'&&Array.isArray(d.data)?d.data:[];
+const val=(r,key)=>{const v=r[key];if(v==null||v==='')return null;return NUM.includes(key)?+v:v;};
+const sorted=(rows,table)=>{
+  const s=SORT[table];
+  return rows.slice().sort((a,b)=>{
+    const x=val(a,s.key);
+    const y=val(b,s.key);
+    if(x==null||y==null)return x==null?(y==null?0:1):-1;
+    return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y)))*s.dir;
+  });
+};
+
+$$('.sp').forEach((w)=>{(dash.colors||[]).slice(0,4).forEach((c,i)=>w.style.setProperty('--sp-c'+i,c));});
+
+dash.calc('summary',{inputs:['catalog'],title:'Leading skills',description:'Number of skills in the catalog, the #1 skill of the Best 100 and the skill with the most skills.sh installs.',fn:(catalog)=>{
+  if(!catalog.length)return [];
+  const best=catalog.filter((r)=>r.rank_best!=null).sort((a,b)=>a.rank_best-b.rank_best)[0];
+  const inst=catalog.filter((r)=>r.installs_skillssh!=null).sort((a,b)=>b.installs_skillssh-a.installs_skillssh)[0];
+  return [{total:catalog.length,top_skill:best?best.skill:null,top_wis:best?best.wis:null,most_installed:inst?inst.skill:null,most_installed_count:inst?inst.installs_skillssh:null}];
+}});
+dash.calc('counts',{inputs:['repos','vendors'],title:'Repo and publisher counts',description:'Row counts of the repo list and the official publishers list.',fn:(repos,vendors)=>[{repos:repos.length,vendors:vendors.length}]});
+dash.calc('bycat',{inputs:['catalog'],title:'Skills by category',description:'Catalog skills counted by category; best100 is how many of them are in the Best 100.',fn:(catalog)=>d3.rollups(catalog,(v)=>({skills:v.length,best100:v.filter((r)=>r.rank_best!=null).length}),(r)=>r.category).map(([category,o])=>({category:category,skills:o.skills,best100:o.best100})).sort((a,b)=>b.skills-a.skills)});
+
+const one=(name,src,get)=>dash.draw(name,(node)=>{
+  const d=dash.data(src);
+  if(d.status==='loading')return;
+  node.classList.remove('dash-skeleton');
+  const rows=okRows(d);
+  const v=rows.length?get(rows):null;
+  node.textContent=v==null?'—':v;
+});
+one('total','summary',(r)=>full(r[0].total));
+dash.draw('t',(node)=>{node.textContent=T(node.dataset.k);});
+dash.draw('ph',(node)=>{node.placeholder=T(node.dataset.k);});
+dash.draw('lede',(node)=>{
+  const d=dash.data('summary');
+  if(d.status==='loading')return;
+  const r=okRows(d)[0]||{};
+  const marks={top:['top_skill',r.top_skill],wis:['top_wis',r.top_wis==null?null:r.top_wis.toFixed(1)],most:['most_installed',r.most_installed],count:['most_installed_count',r.most_installed_count==null?null:short(r.most_installed_count)]};
+  node.replaceChildren(...T('lede').split(/[{}]/).map((part,i)=>{
+    if(i%2===0||!marks[part])return document.createTextNode(part);
+    const b=el('b',null,marks[part][1]==null?'—':String(marks[part][1]));
+    b.dataset.source='summary';
+    b.dataset.field=marks[part][0];
+    b.dataset.row='0';
+    return b;
+  }));
+});
+dash.draw('list-select',(sel)=>{
+  sel.replaceChildren(new Option(T('allLists'),''),...Object.keys(I.en?I.en.list:{}).map((k)=>new Option(listName(k),k)));
+  sel.value=S.list;
+  sel.onchange=()=>{S.list=sel.value;S.page=1;refresh();};
+});
+dash.draw('plat-select',(sel)=>{
+  sel.replaceChildren(new Option(T('allPlats'),''),new Option('skills.sh','skills.sh'),new Option('ClawHub','clawhub'),new Option(T('platCn'),'skillhub-cn'));
+  sel.value=S.platform;
+  sel.onchange=()=>{S.platform=sel.value;S.page=1;refresh();};
+});
+one('n-repos','counts',(r)=>full(r[0].repos));
+one('n-vendors','counts',(r)=>full(r[0].vendors));
+
+const filtered=(rows)=>{
+  const q=S.q.trim().toLowerCase();
+  return sorted(rows.filter((r)=>(!S.cat||r.category===S.cat)&&(!S.platform||r.platform===S.platform)&&(!S.list||r.lists.split('|').includes(S.list))&&(!q||(r.skill+' '+r.vendor+' '+r.description+' '+r.skill_key).toLowerCase().includes(q))),'skills');
+};
+const pages=(n)=>Math.max(1,Math.ceil(n/(+S.size||50)));
+const refresh=()=>TABS.skills.forEach((n)=>dash.draw(n));
+const sync=()=>{
+  $$('[data-f]').forEach((c)=>{c.value=S[c.dataset.f];});
+  $$('[data-sort]').forEach((b)=>{
+    const p=b.dataset.sort.split(':');
+    const s=SORT[p[0]];
+    const th=b.closest('th');
+    if(th)th.setAttribute('aria-sort',s&&s.key===p[1]?(s.dir>0?'ascending':'descending'):'none');
+  });
+};
+const openTab=(id,redraw)=>{
+  if(!TABS[id])return;
+  $$('.sp-panel').forEach((p)=>{p.hidden=p.id!==id;});
+  $$('[data-tab]').forEach((b)=>{b.setAttribute('aria-selected',String(b.dataset.tab===id));});
+  if(redraw){TABS[id].forEach((n)=>dash.draw(n));if(dash.setLink)dash.setLink(id);}
+};
+const msgRow=(text,span)=>{const tr=el('tr');const td=el('td','sp-owner',text);td.colSpan=span;tr.append(td);return tr;};
+const rankCell=(n,top)=>{const td=el('td','sp-num');if(n==null||n==='')td.textContent='—';else td.append(el('span',+n<=top?'sp-badge':null,String(n)));return td;};
+
+const rowEl=(r,i)=>{
+  const tr=el('tr','sp-row');
+  tr.dataset.key=r.skill_key;
+  tr.tabIndex=0;
+  tr.setAttribute('aria-expanded',String(S.open===r.skill_key));
+  const cell=el('td','sp-skillcell');
+  const by=[r.vendor,r.verified_by?T('verified'):''].filter(Boolean).join(' · ');
+  if(by)cell.append(el('div','sp-owner',by));
+  cell.append(el('div','sp-name',r.skill));
+  const inst=el('td','sp-num');
+  inst.append(el('span','sp-big',short(r.installs)));
+  if(r.installs!=null)inst.title=full(r.installs);
+  if(r.weekly_recent!=null)inst.append(el('span','sp-sub',T('week',{n:short(r.weekly_recent)})));
+  const g=el('td','sp-num sp-big',r.growth_pct==null?'—':(r.growth_pct>0?'+':'')+r.growth_pct.toFixed(1)+'%');
+  if(r.growth_pct>0)g.classList.add('sp-up');
+  if(r.growth_pct<0)g.classList.add('sp-down');
+  const desc=el('td','sp-desc');
+  desc.append(el('div',null,r.description||'—'));
+  const cat=el('td');
+  cat.append(el('span','sp-chip sp-k'+(Math.max(0,CATS.indexOf(r.category))%6),catName(r.category)));
+  const plat=el('td');
+  plat.append(el('span','sp-chip',PLAT[r.platform]||r.platform));
+  const lists=el('td','sp-lists');
+  r.lists.split('|').forEach((l)=>lists.append(el('span','sp-chip',listName(l))));
+  tr.append(el('td','sp-idx',String(i)),cell,rankCell(r.rank_best,10),el('td','sp-num sp-big',r.wis==null?'—':r.wis.toFixed(1)),inst,g,desc,cat,plat,lists);
+  const toggle=()=>{S.open=S.open===r.skill_key?'':r.skill_key;dash.draw('rows');};
+  tr.onclick=toggle;
+  tr.onkeydown=(e)=>{if(e.key==='Enter'){toggle();}};
+  return tr;
+};
+const fact=(box,label,r,field,text)=>{
+  if(r[field]==null||r[field]==='')return;
+  const s=el('span',null,label+' ');
+  const v=el('b',null,text);
+  v.dataset.source='catalog';
+  v.dataset.field=field;
+  v.dataset.where='skill_key='+enc(r.skill_key);
+  s.append(v);
+  box.append(s);
+};
+const detailEl=(r)=>{
+  const tr=el('tr','sp-detail');
+  const cellTd=el('td');
+  cellTd.colSpan=10;
+  const td=el('div','sp-detail-in');
+  cellTd.append(td);
+  if(r.description)td.append(el('p',null,r.description));
+  const facts=el('div','sp-facts');
+  fact(facts,T('f_ss'),r,'installs_skillssh',full(r.installs_skillssh||0));
+  fact(facts,T('f_ch'),r,'downloads_clawhub',full(r.downloads_clawhub||0));
+  fact(facts,T('f_sh'),r,'downloads_skillhub_cn',full(r.downloads_skillhub_cn||0));
+  fact(facts,T('f_week'),r,'weekly_recent',full(r.weekly_recent||0));
+  fact(facts,T('f_stars'),r,'repo_stars',full(r.repo_stars||0));
+  fact(facts,T('f_change'),r,'rank_change_7d',r.rank_change_7d==='new'?T('newIn'):String(r.rank_change_7d));
+  fact(facts,T('f_seen'),r,'first_seen_days',String(r.first_seen_days));
+  fact(facts,T('f_upd'),r,'last_update',String(r.last_update));
+  fact(facts,T('f_ver'),r,'verified_by',String(r.verified_by));
+  td.append(facts);
+  if(r.install){
+    td.append(el('code','sp-code',r.install));
+    const copy=el('button','sp-btn',T('copy'));
+    copy.type='button';
+    const manual=()=>{copy.textContent=T('copyManual');};
+    copy.onclick=()=>{try{navigator.clipboard.writeText(r.install).then(()=>{copy.textContent=T('copied');},manual);}catch(err){manual();}};
+    td.append(copy);
+  }
+  const links=el('div','sp-links');
+  [[r.url,T('l_page')],[r.repo_url,T('l_repo')]].forEach((p)=>{if(safe(p[0])){const a=el('a',null,p[1]);a.href=p[0];a.target='_blank';a.rel='noopener noreferrer';links.append(a);}});
+  if(links.childNodes.length)td.append(links);
+  tr.append(cellTd);
+  return tr;
+};
+
+dash.draw('rows',(tb)=>{
+  const d=dash.data('catalog');
+  if(d.status!=='ok'){
+    tb.replaceChildren(msgRow(d.status==='loading'?T('loading'):d.status==='error'?T('failed'):'—',10));
+    return;
+  }
+  const all=filtered(d.data);
+  const size=+S.size||50;
+  S.page=Math.min(Math.max(1,S.page),pages(all.length));
+  const start=(S.page-1)*size;
+  const frag=document.createDocumentFragment();
+  if(!all.length)frag.append(msgRow(T('empty'),10));
+  all.slice(start,start+size).forEach((r,i)=>{frag.append(rowEl(r,start+i+1));if(S.open===r.skill_key)frag.append(detailEl(r));});
+  tb.replaceChildren(frag);
+  $$('.sp-prev').forEach((b)=>{b.disabled=S.page<=1;});
+  $$('.sp-next').forEach((b)=>{b.disabled=S.page>=pages(all.length);});
+});
+dash.draw('matched',(node)=>{const d=dash.data('catalog');node.textContent=d.status==='ok'?full(filtered(d.data).length):'—';});
+dash.draw('pagepos',(node)=>{const d=dash.data('catalog');node.textContent=d.status==='ok'?S.page+' / '+pages(filtered(d.data).length):'—';});
+
+dash.draw('cat-select',(sel)=>{
+  const rows=okRows(dash.data('bycat'));
+  sel.replaceChildren(new Option(T('allCats'),''),...rows.map((r)=>new Option(catName(r.category)+' ('+r.skills+')',r.category)));
+  sel.value=S.cat;
+  sel.onchange=()=>{S.cat=sel.value;S.page=1;refresh();};
+});
+
+dash.draw('cat-chart',(box)=>{
+  const d=dash.data('bycat');
+  if(d.status==='loading')return;
+  box.classList.remove('dash-skeleton');
+  if(d.status!=='ok'||!Array.isArray(d.data)||!d.data.length){
+    box.replaceChildren(el('p','sp-note',d.status==='error'?T('failed'):'—'));
+    return;
+  }
+  const max=d3.max(d.data,(r)=>r.skills)||1;
+  const tip=el('div','sp-tip');
+  tip.hidden=true;
+  const bars=d.data.map((r)=>{
+    const b=el('button','sp-bar');
+    b.type='button';
+    const track=el('span','sp-bar-track');
+    const fill=el('span','sp-bar-fill');
+    fill.style.width=(r.skills/max*100)+'%';
+    fill.style.background=dash.colors[0];
+    track.append(fill);
+    b.append(el('span','sp-bar-label',catName(r.category)),track,el('span','sp-bar-val',String(r.skills)));
+    const show=()=>{
+      tip.textContent=T('c_tip',{cat:catName(r.category),n:r.skills,b:r.best100});
+      tip.hidden=false;
+      tip.style.top=(b.offsetTop+b.offsetHeight)+'px';
+      tip.style.left=Math.max(0,Math.min(b.offsetLeft+120,box.clientWidth-250))+'px';
+    };
+    const hide=()=>{tip.hidden=true;};
+    b.onmouseenter=show;
+    b.onfocus=show;
+    b.onmouseleave=hide;
+    b.onblur=hide;
+    b.onclick=()=>{Object.assign(S,BLANK,{cat:r.category});sync();openTab('skills',true);};
+    return b;
+  });
+  box.replaceChildren(...bars,tip);
+});
+
+dash.draw('repo-rows',(tb)=>{
+  const d=dash.data('repos');
+  if(d.status!=='ok'){
+    tb.replaceChildren(msgRow(d.status==='loading'?T('loading'):d.status==='error'?T('failed'):'—',7));
+    return;
+  }
+  tb.replaceChildren(...sorted(d.data,'repos').map((r)=>{
+    const tr=el('tr');
+    tr.dataset.key=r.repo;
+    const parts=String(r.repo||'').split('/');
+    const td=el('td','sp-skillcell');
+    td.append(el('div','sp-owner',parts[0]||''));
+    const a=el('a','sp-name',parts.slice(1).join('/')||r.repo);
+    a.href='https://github.com/'+encodeURI(r.repo);
+    a.target='_blank';
+    a.rel='noopener noreferrer';
+    td.append(a);
+    const day=el('td','sp-num sp-big',r.stars_1d?(+r.stars_1d>0?'+':'')+full(+r.stars_1d):'—');
+    if(+r.stars_1d>0)day.classList.add('sp-up');
+    if(+r.stars_1d<0)day.classList.add('sp-down');
+    const topics=el('td');
+    String(r.topics||'').split('|').filter(Boolean).slice(0,4).forEach((t)=>topics.append(el('span','sp-chip',t)));
+    tr.append(rankCell(r.rank,3),td,el('td','sp-num sp-big',full(+r.stars)),day,el('td','sp-num',r.skills_tracked||'—'),topics,el('td','sp-num',r.pushed_at||'—'));
+    return tr;
+  }));
+});
+
+dash.draw('vendor-rows',(tb)=>{
+  const d=dash.data('vendors');
+  if(d.status!=='ok'){
+    tb.replaceChildren(msgRow(d.status==='loading'?T('loading'):d.status==='error'?T('failed'):'—',5));
+    return;
+  }
+  tb.replaceChildren(...sorted(d.data,'vendors').map((r)=>{
+    const tr=el('tr');
+    tr.dataset.key=r.rank;
+    const td=el('td','sp-skillcell');
+    const b=el('button','sp-linkbtn',r.vendor);
+    b.type='button';
+    b.onclick=()=>{Object.assign(S,BLANK,{q:String(r.vendor||'')});sync();openTab('skills',true);};
+    td.append(b);
+    const plat=el('td');
+    plat.append(el('span','sp-chip',PLAT[r.platform]||r.platform));
+    tr.append(rankCell(r.rank,3),td,plat,el('td','sp-num',r.skills_count?full(+r.skills_count):'—'),el('td','sp-num sp-big',r.total_installs_or_downloads?short(+r.total_installs_or_downloads):'—'));
+    return tr;
+  }));
+});
+
+$$('[data-f]').forEach((c)=>{c.addEventListener(c.tagName==='INPUT'?'input':'change',()=>{S[c.dataset.f]=c.value;S.page=1;refresh();});});
+$$('[data-tab]').forEach((b)=>b.addEventListener('click',()=>openTab(b.dataset.tab,true)));
+$$('[data-sort]').forEach((b)=>b.addEventListener('click',()=>{
+  const p=b.dataset.sort.split(':');
+  const s=SORT[p[0]];
+  if(!s)return;
+  if(s.key===p[1])s.dir=-s.dir;
+  else{s.key=p[1];s.dir=ASC.includes(p[1])?1:-1;}
+  S.page=1;
+  sync();
+  TABS[p[0]].forEach((n)=>dash.draw(n));
+}));
+$$('.sp-reset').forEach((b)=>b.addEventListener('click',()=>{Object.assign(S,BLANK);sync();refresh();}));
+$$('.sp-prev').forEach((b)=>b.addEventListener('click',()=>{S.page-=1;refresh();}));
+$$('.sp-next').forEach((b)=>b.addEventListener('click',()=>{S.page+=1;refresh();}));
+const applyLang=(redraw)=>{
+  $$('[data-al]').forEach((e)=>{e.setAttribute('aria-label',T(e.dataset.al));});
+  $$('.sp-lang').forEach((sel)=>{sel.value=S.lang;});
+  $$('.sp').forEach((w)=>{w.classList.toggle('sp-rtl',S.lang==='ar');});
+  if(redraw)Array.from(new Set(Array.from($$('[data-draw]')).map((e)=>e.dataset.draw))).forEach((n)=>dash.draw(n));
+};
+$$('.sp-lang').forEach((sel)=>sel.addEventListener('change',()=>{
+  if(!LANGS.includes(sel.value))return;
+  S.lang=sel.value;
+  try{localStorage.setItem('sp-lang',S.lang);}catch(err){S.lang=sel.value;}
+  applyLang(true);
+}));
+applyLang(false);
+sync();
+const first=location.hash.slice(1)==='chart-category'?'categories':location.hash.slice(1);
+if(TABS[first]&&first!=='skills')openTab(first,false);
+let printedFrom='';
+window.addEventListener('beforeprint',()=>{
+  if(printedFrom)return;
+  $$('.sp-panel').forEach((p)=>{if(!p.hidden)printedFrom=p.id;p.hidden=false;});
+  Object.keys(TABS).forEach((t)=>TABS[t].forEach((n)=>dash.draw(n)));
+});
+window.addEventListener('afterprint',()=>{if(printedFrom){openTab(printedFrom,false);printedFrom='';}});
+</script>
