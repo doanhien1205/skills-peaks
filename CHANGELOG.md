@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] - 2026-12-12
+## 1.0.0 - 2026-12-12
 
 First public release.
 
@@ -29,5 +29,3 @@ First public release.
 - `tools/merge.py` to build the catalog, `tools/build.py` to build the site
   and `tools/check.mjs` to verify the build, the data and the translations.
 - CI workflow, and an opt-in Cloudflare Pages deploy workflow.
-
-[1.0.0]: https://github.com/doanhien1205/skills-peaks/releases/tag/v1.0.0

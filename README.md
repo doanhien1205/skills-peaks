@@ -7,7 +7,7 @@
 **The strongest AI agent skills in one place. Seven Top 100 rankings from three marketplaces, merged into one table you can search, filter and sort in 13 languages.**
 
 [![Live site](https://img.shields.io/badge/▶_Live_site-skills.dat.edu.vn-ffc93c?style=for-the-badge&labelColor=1b1a3a)](https://skills.dat.edu.vn)
-[![Version](https://img.shields.io/github/v/tag/doanhien1205/skills-peaks?sort=semver&style=for-the-badge&label=version&color=ffc93c&labelColor=1b1a3a)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.0.0-ffc93c?style=for-the-badge&labelColor=1b1a3a)](CHANGELOG.md)
 [![License](https://img.shields.io/github/license/doanhien1205/skills-peaks?style=for-the-badge&color=ffc93c&labelColor=1b1a3a)](LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/doanhien1205/skills-peaks/ci.yml?branch=main&style=for-the-badge&label=build&labelColor=1b1a3a)](https://github.com/doanhien1205/skills-peaks/actions/workflows/ci.yml)
 
