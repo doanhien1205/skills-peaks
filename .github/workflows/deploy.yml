@@ -1,0 +1,38 @@
+name: Deploy to Cloudflare Pages
+
+# Opt-in: the job is skipped until the repository has a CLOUDFLARE_ACCOUNT_ID
+# variable and a CLOUDFLARE_API_TOKEN secret (a token with the
+# "Cloudflare Pages: Edit" permission). Do not also connect the repository in
+# the Cloudflare dashboard, or every push deploys twice.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: vars.CLOUDFLARE_ACCOUNT_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 tools/build.py
+      - run: node tools/check.mjs
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || 'skills-peaks' }} --branch=main
